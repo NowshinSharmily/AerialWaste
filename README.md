@@ -4,12 +4,13 @@
 
 ### A Parallel CNN-Transformer Ensemble for Binary Classification of Illegal Dumpsites in Remote Sensing Imagery
 
+[![arXiv](https://img.shields.io/badge/arXiv-2508.18315-b31b1b.svg)](https://arxiv.org/abs/2508.18315)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-ee4c2c.svg)](https://pytorch.org/)
 [![timm](https://img.shields.io/badge/timm-0.9+-brightgreen.svg)](https://github.com/huggingface/pytorch-image-models)
 
-[Dataset](https://zenodo.org/records/12607190) • [Weights](https://drive.google.com/drive/folders/1jg4Lx1SysrJqFnR8AA0RhBc_HAMPLxRO?usp=sharing)
+[Paper](https://arxiv.org/abs/2508.18315) • [Dataset](https://zenodo.org/records/12607190) • [Weights](https://drive.google.com/drive/folders/1jg4Lx1SysrJqFnR8AA0RhBc_HAMPLxRO?usp=sharing)
 
 </div>
 
@@ -26,50 +27,9 @@ All results are reported using **5-fold cross-validation** (mean ± std).
 ### Key Contributions
 
 - **Parallel Ensemble Architecture**: MobileViT-XS and ViT-Tiny features concatenated at the representation level, not the decision level
-- **Lightweight Design**: The ensemble achieves top accuracy at 8.08M parameters — fewer than DenseNet-121 (6.96M is close) yet significantly more accurate
+- **Lightweight Design**: 8.08M parameters, achieving strong performance without the overhead of large backbone networks
 - **Score Fusion**: An optimal weighted average of MobileViT-XS, ViT-Tiny, and the Parallel Ensemble further improves performance using per-fold weight optimisation on the validation set
 - **Rigorous Evaluation**: 5-fold CV with mean ± sample std reported for all metrics, avoiding the optimism of single-run evaluation
-
----
-
-## 📊 Results
-
-All metrics are weighted-average over the binary classes (negative / positive), evaluated on held-out test folds.
-
-### Model Comparison (5-Fold CV)
-
-| Model | Accuracy | Precision | Sensitivity | F1-Score | Specificity |
-|---|---|---|---|---|---|
-| GoogLeNet | 88.93±0.62 | 89.10±0.50 | 88.93±0.62 | 88.99±0.58 | 87.19±0.60 |
-| SqueezeNet 1.0 | 88.45±0.77 | 88.72±0.72 | 88.46±0.77 | 88.54±0.75 | 87.16±1.00 |
-| MobileNetV2-0.5 | 89.62±0.85 | 89.77±0.91 | 89.62±0.85 | 89.66±0.86 | 87.98±1.67 |
-| FrozenMobileNetV2 | 89.52±0.79 | 89.67±0.80 | 89.51±0.80 | 89.57±0.79 | 87.94±1.21 |
-| DenseNet-121 | 90.80±0.28 | 90.91±0.30 | 90.80±0.28 | 90.83±0.29 | 89.38±0.74 |
-| MobileViT-XS | 90.31±0.70 | 90.44±0.66 | 90.31±0.70 | 90.35±0.69 | 88.81±1.05 |
-| ViT-Tiny | 90.40±0.60 | 90.59±0.62 | 90.41±0.60 | 90.46±0.60 | 89.32±1.01 |
-| **Parallel Ensemble** | **90.92±0.71** | **91.03±0.73** | **90.92±0.71** | **90.95±0.71** | **89.37±1.46** |
-| **Score Fusion** | **91.98±0.68** | **92.10±0.67** | **91.98±0.68** | **92.02±0.68** | **91.01±0.84** |
-
-### Per-Class Results — Parallel Ensemble
-
-| Class | Accuracy | Precision | Sensitivity | F1-Score | Specificity |
-|---|---|---|---|---|---|
-| Negative | 90.92±0.71 | 93.84±1.14 | 92.46±1.16 | 93.14±0.53 | 87.82±2.50 |
-| Positive | 90.92±0.71 | 85.40±1.78 | 87.82±2.50 | 86.56±1.10 | 92.46±1.16 |
-| **Weighted Avg** | **90.92±0.71** | **91.03±0.73** | **90.92±0.71** | **90.95±0.71** | **89.37±1.46** |
-
-### Computational Efficiency
-
-| Model | Parameters | FLOPs | Inference (ms/image, CPU) |
-|---|---|---|---|
-| MobileNetV2-0.5 | 690.2K | 220.83M | 15.78±0.29 |
-| ViT-Tiny | 6.15M | 609.83M | 11.58±0.27 |
-| SqueezeNet 1.0 | 736.5K | 1.47G | 13.30±0.34 |
-| MobileViT-XS | 1.93M | 1.41G | 28.29±0.41 |
-| GoogLeNet | 5.60M | 3.02G | 29.49±0.49 |
-| DenseNet-121 | 6.96M | 5.79G | 56.18±0.81 |
-| **Parallel Ensemble** | **8.08M** | **2.02G** | **39.98±0.63** |
-| Score Fusion | 16.16M | 4.04G | 80.40±1.05 |
 
 ---
 
@@ -257,23 +217,6 @@ weights/
 
 ---
 
-## 🔧 Optimizer Ablation
-
-The table below shows the effect of different optimizers on the Parallel Ensemble, evaluated with 5-fold CV (weighted-average metrics):
-
-| Optimizer | Accuracy | Precision | F1-Score | Specificity |
-|---|---|---|---|---|
-| **Adam** | **90.92±0.71** | **91.03±0.73** | **90.95±0.71** | 89.37±1.46 |
-| **AdamW** | **90.97±0.91** | **91.00±0.94** | **90.97±0.92** | 88.89±1.64 |
-| RAdam | 90.36±0.27 | 90.47±0.28 | 90.40±0.26 | 88.68±0.88 |
-| Ranger | 89.29±0.77 | 89.49±0.88 | 89.35±0.80 | 87.79±1.87 |
-| Rprop | 88.05±0.41 | 88.23±0.38 | 88.12±0.40 | 86.19±0.51 |
-| SGD w/ Warm Restarts | 87.19±0.65 | 87.46±0.71 | 87.28±0.66 | 85.55±1.21 |
-
-Adam and AdamW perform comparably at the top, with AdamW showing a marginal mean improvement within noise. SGD with warm restarts underperforms by ~3.7% F1, confirming the advantage of adaptive optimizers for this task.
-
----
-
 ## 📚 Dataset
 
 This work uses the [AerialWaste](https://zenodo.org/records/12607190) dataset:
@@ -289,11 +232,11 @@ This work uses the [AerialWaste](https://zenodo.org/records/12607190) dataset:
 If you use this code or results, please cite:
 
 ```bibtex
-@article{yourname2025aerialwaste,
-  title   = {Aerial Waste Detection via Lightweight Ensemble Learning},
-  author  = {Your Name and Co-authors},
-  journal = {arXiv preprint},
-  year    = {2025}
+@article{sharmily2025,
+  title={Automated Landfill Detection Using Deep Learning: A Comparative Study of Lightweight and Custom Architectures with the AerialWaste Dataset},
+  author={Sharmily, Nowshin and Sarmun, Rusab and Chowdhury, Muhammad EH and Hussain, Mir Hamidul and Kashem, Saad Bin Abul and Majid, Molla E and Khandakar, Amith},
+  journal={arXiv preprint arXiv:2508.18315},
+  year={2025}
 }
 ```
 

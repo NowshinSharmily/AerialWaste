@@ -9,7 +9,7 @@
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-ee4c2c.svg)](https://pytorch.org/)
 [![timm](https://img.shields.io/badge/timm-0.9+-brightgreen.svg)](https://github.com/huggingface/pytorch-image-models)
 
-[Dataset](https://zenodo.org/record/5578578) • [Weights](#-pretrained-weights)
+[Dataset](https://zenodo.org/record/5578578)
 
 </div>
 
@@ -116,10 +116,7 @@ AerialWaste/
 │   ├── fold_4.csv
 │   └── fold_5.csv
 │
-└── weights/              # Trained checkpoints (download separately)
-    ├── fold_1_best.pt
-    ├── ...
-    └── fold_5_best.pt
+└── weights/              # Place your trained checkpoints here (not tracked by git)
 ```
 
 ### Fold CSV Format
@@ -146,7 +143,7 @@ Each `splits/fold_N.csv` contains all images with their assigned split:
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/AerialWaste.git
+git clone https://github.com/NowshinSharmily/AerialWaste.git
 cd AerialWaste
 
 # Create virtual environment
@@ -241,16 +238,6 @@ Example output:
 
 ---
 
-## 🏋️ Pretrained Weights
-
-Download pretrained fold checkpoints from:
-
-**[⬇️ Download Weights](https://drive.google.com/)**  *(link to be added)*
-
-Place all `.pt` files inside the `weights/` directory.
-
----
-
 ## 🔧 Optimizer Ablation
 
 The table below shows the effect of different optimizers on the Parallel Ensemble, evaluated with 5-fold CV (weighted-average metrics):
@@ -301,6 +288,6 @@ This project is licensed under the MIT License — see [LICENSE](LICENSE) for de
 
 <div align="center">
 
-**Questions or issues?** Please open an [issue](https://github.com/your-username/AerialWaste/issues) on GitHub.
+**Questions or issues?** Please open an [issue](https://github.com/NowshinSharmily/AerialWaste/issues) on GitHub.
 
 </div>

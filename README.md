@@ -9,7 +9,7 @@
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-ee4c2c.svg)](https://pytorch.org/)
 [![timm](https://img.shields.io/badge/timm-0.9+-brightgreen.svg)](https://github.com/huggingface/pytorch-image-models)
 
-[Dataset](https://zenodo.org/record/5578578)
+[Dataset](https://zenodo.org/record/5578578) • [Weights](https://drive.google.com/drive/folders/1jg4Lx1SysrJqFnR8AA0RhBc_HAMPLxRO?usp=sharing)
 
 </div>
 
@@ -116,7 +116,7 @@ AerialWaste/
 │   ├── fold_4.csv
 │   └── fold_5.csv
 │
-└── weights/              # Place your trained checkpoints here (not tracked by git)
+└── weights/              # Trained checkpoints — download from Google Drive (not tracked by git)
 ```
 
 ### Fold CSV Format
@@ -235,6 +235,25 @@ Example output:
 | `--fold` | `1` | Fold number (1–5) |
 | `--weights` | `weights/fold_N_best.pt` | Custom checkpoint path |
 | `--save-probs` | off | Save per-image softmax probabilities to CSV |
+
+---
+
+## 🏋️ Pretrained Weights
+
+Trained fold checkpoints are available on Google Drive:
+
+**[⬇️ Download Weights](https://drive.google.com/drive/folders/1jg4Lx1SysrJqFnR8AA0RhBc_HAMPLxRO?usp=sharing)**
+
+Place the downloaded `.pt` files inside the `weights/` directory:
+
+```
+weights/
+├── fold_1_best.pt
+├── fold_2_best.pt
+├── fold_3_best.pt
+├── fold_4_best.pt
+└── fold_5_best.pt
+```
 
 ---
 

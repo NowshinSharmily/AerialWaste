@@ -1,8 +1,8 @@
 <div align="center">
 
-# Aerial Waste Detection via Lightweight Ensemble Learning
+# Automated Landfill Detection Using Deep Learning
 
-### A Parallel CNN-Transformer Ensemble for Binary Classification of Illegal Dumpsites in Remote Sensing Imagery
+### A Comparative Study of Lightweight and Custom Architectures with the AerialWaste Dataset
 
 [![arXiv](https://img.shields.io/badge/arXiv-2508.18315-b31b1b.svg)](https://arxiv.org/abs/2508.18315)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -20,15 +20,21 @@
 
 This repository provides the official implementation for detecting illegal aerial waste dump sites from satellite and UAV imagery using a **Parallel Ensemble Model** that combines MobileViT-XS and ViT-Tiny-R-S16-P8-224.
 
-Rather than fusing predictions post-hoc, the two backbones process each image independently in parallel and their feature representations are **concatenated** before a shared classification head. This allows the network to learn a richer, jointly-optimised fusion compared to simple score averaging — leveraging MobileViT-XS's efficient hybrid CNN-transformer structure for local spatial features alongside ViT-Tiny's global attention mechanism.
+This work adopts a **hybrid fusion strategy** operating at two complementary levels:
+
+1. **Late Feature Fusion (Parallel Ensemble)** — MobileViT-XS and ViT-Tiny process each image independently and their feature representations are concatenated before a shared classification head. This lets the network learn a jointly-optimised fusion of MobileViT-XS's efficient hybrid CNN-transformer structure for local spatial features and ViT-Tiny's global attention mechanism, rather than simply averaging decisions.
+
+2. **Score Fusion** — The softmax outputs of MobileViT-XS, ViT-Tiny, and the Parallel Ensemble are combined via an optimally-weighted average, treating all three models as an ensemble at the decision level. This second fusion stage complements the first by incorporating the diversity of all three independently-trained predictors.
+
+Together, the two stages form a hybrid fusion pipeline: feature-level fusion inside the Parallel Ensemble, followed by score-level fusion across the three models.
 
 All results are reported using **5-fold cross-validation** (mean ± std).
 
 ### Key Contributions
 
-- **Parallel Ensemble Architecture**: MobileViT-XS and ViT-Tiny features concatenated at the representation level, not the decision level
-- **Lightweight Design**: 8.08M parameters, achieving strong performance without the overhead of large backbone networks
-- **Score Fusion**: An optimal weighted average of MobileViT-XS, ViT-Tiny, and the Parallel Ensemble further improves performance using per-fold weight optimisation on the validation set
+- **Hybrid Fusion**: Feature-level concatenation inside the Parallel Ensemble followed by score-level fusion across all three models
+- **Lightweight Design**: 8.08M parameters for the Parallel Ensemble, achieving strong performance without the overhead of large backbone networks
+- **Optimal Score Fusion Weights**: Per-fold weights optimised on the validation set, ensuring no leakage from test data into weight selection
 - **Rigorous Evaluation**: 5-fold CV with mean ± sample std reported for all metrics, avoiding the optimism of single-run evaluation
 
 ---
@@ -55,7 +61,9 @@ MobileViT-XS  ViT-Tiny-R-S16-P8-224
 
 **MobileViT-XS** is a hybrid CNN-transformer that efficiently handles both local spatial features (via depthwise separable convolutions) and global context (via lightweight transformers). **ViT-Tiny-R-S16-P8-224** specialises in capturing long-range dependencies through multi-head self-attention across 16×16 patches.
 
-Concatenating their features — rather than averaging their output logits — allows the classification head to learn which aspects of each backbone's representation are most discriminative, giving the model more flexibility than an ensemble at the decision level.
+**Stage 1 — Late Feature Fusion**: The two backbones run in parallel and their 384-d and 192-d feature vectors are concatenated into a 576-d representation. A single linear layer then learns to fuse these complementary features into a final classification decision.
+
+**Stage 2 — Score Fusion**: The softmax outputs of MobileViT-XS, ViT-Tiny, and the Parallel Ensemble are combined with weights optimised per fold on the validation set, forming a three-model ensemble at the decision level. This hybrid approach captures diversity at both the feature and decision levels.
 
 ---
 
@@ -232,7 +240,7 @@ This work uses the [AerialWaste](https://zenodo.org/records/12607190) dataset:
 If you use this code or results, please cite:
 
 ```bibtex
-@article{sharmily2025,
+@article{sharmily2025automated,
   title={Automated Landfill Detection Using Deep Learning: A Comparative Study of Lightweight and Custom Architectures with the AerialWaste Dataset},
   author={Sharmily, Nowshin and Sarmun, Rusab and Chowdhury, Muhammad EH and Hussain, Mir Hamidul and Kashem, Saad Bin Abul and Majid, Molla E and Khandakar, Amith},
   journal={arXiv preprint arXiv:2508.18315},

@@ -9,7 +9,7 @@
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-ee4c2c.svg)](https://pytorch.org/)
 [![timm](https://img.shields.io/badge/timm-0.9+-brightgreen.svg)](https://github.com/huggingface/pytorch-image-models)
 
-[Dataset](https://zenodo.org/record/5578578) • [Weights](https://drive.google.com/drive/folders/1jg4Lx1SysrJqFnR8AA0RhBc_HAMPLxRO?usp=sharing)
+[Dataset](https://zenodo.org/records/12607190) • [Weights](https://drive.google.com/drive/folders/1jg4Lx1SysrJqFnR8AA0RhBc_HAMPLxRO?usp=sharing)
 
 </div>
 
@@ -157,7 +157,7 @@ pip install -r requirements.txt
 
 ### Dataset
 
-Download the AerialWaste dataset from [Zenodo](https://zenodo.org/record/5578578) and organise it as:
+Download the AerialWaste dataset from [Zenodo](https://zenodo.org/records/12607190) and organise it as:
 
 ```
 /path/to/dataset/
@@ -276,7 +276,7 @@ Adam and AdamW perform comparably at the top, with AdamW showing a marginal mean
 
 ## 📚 Dataset
 
-This work uses the [AerialWaste](https://zenodo.org/record/5578578) dataset:
+This work uses the [AerialWaste](https://zenodo.org/records/12607190) dataset:
 
 - **Task**: Binary classification — illegal waste dump site (positive) vs. clean area (negative)
 - **Imagery**: Aerial and satellite images
